@@ -11,17 +11,21 @@ The user marks up the running app with the Pencil iPad app. A relay from `pencil
 
 - `pencil-devtools` lives at `~/Developer/pencil-devtools`. If it is missing, clone `https://github.com/flybyflo/pencil-devtools.git` there and run `pnpm install`. If it exists, `git -C ~/Developer/pencil-devtools pull --ff-only`.
 - The relay is `~/Developer/pencil-devtools/relay/pencil-relay`. It needs Node 22.6 or newer and posts with `~/.t3/bin/t3`.
+- The iPad reaches the Mac over Tailscale, so Tailscale must be on, on the Mac and the iPad. The relay trusts only devices of the Mac's own Tailscale user, so there is nothing to pair. The CLI is `tailscale`, or `/Applications/Tailscale.app/Contents/MacOS/Tailscale` when it isn't on PATH. `tailscale ip -4` prints this Mac's tailnet address.
 - Its README describes every flag and the iPad gestures. Read it when something here is unclear.
 
 ## Start a session
 
 1. **Keep screenshots out of git.** The project is this thread's workspace. If `.annotations/` is not ignored there, add it to the project's `.gitignore`. Screenshots of a work app must never be committed.
-2. **Serve the app on Wi-Fi.** Reuse a dev server that already listens on the LAN address. Otherwise start the project's dev script in the background, bound to `$(ipconfig getifaddr en0)`: `next dev -H <ip>` for Next.js, `--host <ip>` for Vite, the framework's host flag otherwise. Binding to the IP avoids touching `next.config.*`, which fly gates. Note the port.
+2. **Serve the app on the tailnet.** Reuse this project's dev server if it already listens on the tailnet address. A server from another project on that port would show the wrong app on the iPad, so stop it first. Otherwise start the project's dev script in the background, bound to that address: `next dev -H <ip>` for Next.js, `--host <ip>` for Vite, the framework's host flag otherwise. Binding to the IP avoids touching `next.config.*`, which fly gates. Note the port.
 3. **Start the relay in the project root, in the background** (Claude Code: `Bash` with `run_in_background`; Codex: a background exec), and leave it running:
    `~/Developer/pencil-devtools/relay/pencil-relay --thread "$T3CODE_THREAD_ID" --app http://localhost:<port>`
    One relay per Mac uses port 4848. If another is listening (`lsof -iTCP:4848 -sTCP:LISTEN`), stop it and say which project it served.
-4. **Check it.** The relay log says `listening`, and `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4848/config` prints `401`.
-5. **Tell the user** to open Pencil on the iPad. The app finds this Mac on its own. The first time on a Mac, it asks to pair: Pair in the app, then Allow in the dialog on the Mac. If the Mac does not show up, the Wi-Fi probably isolates devices (common on office and guest networks); a phone hotspot for both works.
+4. **Check it.** The relay log says `listening`, and `curl -fsS -H "X-Pencil: 1" "http://<tailnet ip>:4848/config"` prints JSON whose `project` is this project and whose `appUrl` is the dev server.
+5. **Tell the user** to open Pencil on the iPad. The app finds this Mac over Tailscale and connects without a prompt. The relay logs `<device> connected` once the iPad reaches it, and the dev server logs the page load. If the Mac does not show up, check these in order:
+   - Tailscale is on, on the iPad.
+   - The iPad and the Mac are signed in as the same Tailscale user. The relay log names refused devices.
+   - On a fresh install the app knows no Mac yet. It learns this Mac from Bonjour, so the iPad needs the same Wi-Fi once, with Local Network access allowed. After that it finds the Macs on any network.
 
 ## Answer a note
 
