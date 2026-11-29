@@ -32,6 +32,7 @@ Existing entries that don't point at this repo are skipped and reported. Start a
 | Long-running work | `show-me-your-work`, `correct`, `reflect` |
 | Writing | `unslop`, `technical-writing`, `typescript-best-practices` |
 | CLI workflows | `gh-stack`, `cf-cli` |
+| Devices | `ipad` |
 | Principles | `principle-*` (17), plus 5 short ones inline in the `fly` skill's index |
 
 Agents: `fly-agent` (routing target for fly subagents) and `comment-sicko` (used by `no-comments`).
