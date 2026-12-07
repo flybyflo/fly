@@ -14,7 +14,7 @@ Framing runs on the `architecture` role. When the current thread is not on that 
 
 ## 1. Implement
 
-Delegate each unit to a fresh agent. UI changes (components, styling, layout, browser behaviour) go to the `design` role. Everything else goes to the `implement` role. Split a unit that touches both. The brief names the goal, scope, data shape, done predicate, and the repo's `AGENTS.md` / `CLAUDE.md`. The agent edits the working tree, runs the fast checks, and never commits.
+Delegate each unit to a fresh agent. UI changes (components, styling, layout, browser behaviour) go to the `design` role, and their brief names the **unslop-ui** skill. Everything else goes to the `implement` role. Split a unit that touches both. The brief names the goal, scope, data shape, done predicate, and the repo's `AGENTS.md` / `CLAUDE.md`. The agent edits the working tree, runs the fast checks, and never commits.
 
 ## 2. Review loop
 
@@ -25,7 +25,7 @@ Delegate each unit to a fresh agent. UI changes (components, styling, layout, br
 
 ## 3. Verification loop
 
-1. Run the cleanup passes once on the diff: **deslop**, then **no-comments**, then **react-doctor** when React code changed. Their edits become part of the diff that the next steps check.
+1. Run the cleanup passes once on the diff: **deslop**, then **no-comments**, then **unslop-ui** when UI changed, then **react-doctor** when React code changed. Their edits become part of the diff that the next steps check.
 2. Rules review. A `check` agent checks the diff against every applicable instruction file (the repo's root and nested `AGENTS.md` / `CLAUDE.md`, plus the global `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`) and lists each violation with the rule it breaks.
 3. Team review. A second `check` agent runs the repo's own review workflow over the branch, such as its `team-review` skill or `code-reviewer` agent, and returns findings with `file:line`. With no such workflow, it reviews against the repo's documented review rules. Steps 2 and 3 run in parallel.
 4. Run the typecheck, lint, and affected tests. Prove the done predicate on the real surface (**control-ui** or **control-cli**), not with a proxy.

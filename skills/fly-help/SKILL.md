@@ -74,6 +74,7 @@ The default answer is `/fly`, which runs most of the others when its steps need 
 | Scan React code for diagnostics before a commit | [`react-doctor`](../react-doctor/SKILL.md) |
 | Get the same review from three models on three providers | [`council`](../council/SKILL.md) |
 | Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |
+| Clean AI tells out of a UI: eyebrows, fake badges, purple gradients, card nesting, marketing copy | [`/unslop-ui`](../unslop-ui/SKILL.md) |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |
 | Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |
 | Drive a web or Electron UI to prove a change works | [`control-ui`](../control-ui/SKILL.md) |
@@ -95,7 +96,7 @@ Close calls:
 
 - `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.
 - Build's `check` reviewer reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
-- `/deslop` cleans code before commit. `/unslop` cleans prose. In Claude Code, `/simplify` can stand in for `/deslop`.
+- `/deslop` cleans code before commit. `/unslop` cleans prose. `/unslop-ui` cleans what the user sees in a UI, and runs `/unslop` on its copy. In Claude Code, `/simplify` can stand in for `/deslop`.
 - `/recall` rebuilds prior context. Build frames the next verifiable unit of code work.
 
 Not in fly:
