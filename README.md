@@ -27,7 +27,7 @@ Existing entries that don't point at this repo are skipped and reported. Start a
 |---|---|
 | Mode and setup | `fly`, `fly-help`, `setup-fly`, `automate-me` |
 | Understand | `how`, `why`, `teach`, `recall`, `blast-radius`, `bro` |
-| Review and cleanup | `no-comments`, `deslop`, `react-doctor`, `benchmark-checklist`, `council` |
+| Review and cleanup | `no-comments`, `deslop`, `unslop-ui`, `react-doctor`, `benchmark-checklist`, `council` |
 | Verify | `control-ui`, `control-cli`, `create-verification-skill`, `maintain-verification-skill`, `tdd` |
 | Long-running work | `show-me-your-work`, `correct`, `reflect` |
 | Writing | `unslop`, `technical-writing`, `typescript-best-practices` |
