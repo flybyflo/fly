@@ -27,7 +27,7 @@ Write host-neutral instructions. Where a host-specific tool is needed, name the 
 | Recurring or triggered work | `/loop`, `ScheduleWakeup` | — | `schedule_task` (interval, fixed time, webhook) |
 | Watch a PR until checks or reviews change | — | — | `watch_pull_request` / `unwatch_pull_request`; `link_pull_request` for every PR created or worked on |
 | Past chats | `~/.claude/projects/<slug>/*.jsonl` | `~/.codex/sessions/**/*.jsonl` | `t3_thread_search`, `t3_thread_read`, `t3_thread_list` (preferred: covers both) |
-| Drive a web or desktop UI | fallback: Claude in Chrome (`mcp__claude-in-chrome__*`) | preferred: a Codex `check` worker using `control-chrome` (real Chrome) or `computer-use` (desktop apps) | `delegate_task` to start that worker; `preview_*` tools as fallback. Order lives in `control-ui` |
+| Drive a web or desktop UI | fallback: Claude in Chrome (`mcp__claude-in-chrome__*`) | preferred: a Codex `browser` worker using `control-chrome` (real Chrome) or `computer-use` (desktop apps) | `delegate_task` to start that worker; `preview_*` tools as fallback. Order lives in `control-ui` |
 | Write or improve a skill | `skill-creator` | `skill-creator` (`.system`) | — |
 | Multi-agent orchestration script | `Workflow` tool, only when the user opts in | — | — |
 
@@ -35,7 +35,7 @@ There are no cloud workers. Isolation means a git worktree (`isolation: "worktre
 
 ## Models
 
-- fly has six roles: `architecture`, `design`, `implement`, `check`, `prose`, `search`.
+- fly has seven roles: `architecture`, `design`, `implement`, `check`, `browser`, `prose`, `search`.
 - The roles, their defaults, and how a role resolves to a model and a tool live once, in `skills/setup-fly/references/default-models.md`. Skills name a role and point there. They never repeat a model id or the resolution rules. `council` is the one exception: it is vendored from tstack and picks its own models.
 - The user's choices live in `~/.agents/fly-models.md`, written by `setup-fly`. It is a link to `fly-models.md` in this repo, so the choices are versioned.
 

@@ -26,10 +26,11 @@ Run:
 
 [`/setup-fly`](../../skills/setup-fly/SKILL.md) detects the providers and models you have access to, asks for an effort preset, shows you each role, and asks what you want. Answer the questions. It writes `~/.agents/fly-models.md`, a small file every fly skill reads when it picks a model.
 
-fly has six roles:
+fly has seven roles:
 
 - `architecture`, `design`, `implement` and `prose` cover planning and design decisions, UI code, other code, and text you read.
-- `check` covers every review, verifier and live check. By default it runs on a different model family than the one that wrote the code.
+- `check` covers every review, verifier and non-browser live check. By default it pairs Opus 5.5 and Gemini 4 Neon so it runs on the opposite model from the main thread.
+- `browser` covers Chrome browser use and desktop UI driving in `control-ui`. It is the only role that uses GPT-6.2 Sol.
 - `search` covers file searches and other simple lookups, on a small fast model.
 
 [`default-models.md`](../../skills/setup-fly/references/default-models.md) lists the default model for each role and what each role covers.

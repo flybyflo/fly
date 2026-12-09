@@ -1,6 +1,6 @@
 ---
 name: control-ui
-description: Drive and inspect a web, IDE, or Electron UI with evidence. Prefers a Codex worker on the `check` role using the user's real Chrome or Computer Use, then Claude in Chrome, the T3 preview tools, or a local CDP harness. Use for local UI verification, screenshots, accessibility snapshots, perf profiles, visual diffs, or reproducing UI bugs.
+description: Drive and inspect a web, IDE, or Electron UI with evidence. Prefers a Codex worker on the `browser` role using the user's real Chrome or Computer Use, then Claude in Chrome, the T3 preview tools, or a local CDP harness. Use for local UI verification, screenshots, accessibility snapshots, perf profiles, visual diffs, or reproducing UI bugs.
 ---
 
 # Control UI
@@ -8,7 +8,7 @@ description: Drive and inspect a web, IDE, or Electron UI with evidence. Prefers
 Use browser automation to verify UI behavior with evidence. Pick the driver in this order:
 
 1. The repo's own Playwright, browser, or Electron harness, when one exists and the check is scripted.
-2. **Preferred for live driving: a Codex worker on the `check` role with Chrome or Computer Use.** Resolve the role as `../setup-fly/references/default-models.md` says. The worker needs a `codex` model for Codex's Chrome and Computer Use skills, so if `check` names another provider, use the default `check` model.
+2. **Preferred for live driving: a Codex worker on the `browser` role with Chrome or Computer Use.** Resolve the role as `../setup-fly/references/default-models.md` says. The worker needs a `codex` model for Codex's Chrome and Computer Use skills, so if `browser` names another provider, use the default `browser` model.
    - From a Codex thread already on that model, drive it yourself. From any other thread, start the worker with T3 `delegate_task` (`mode: "async"`), track it with `task_status`, and review its evidence yourself.
    - The worker uses Codex's `control-chrome` skill for a web UI in the user's real Chrome (new tab, keeps their sign-ins), and Codex's `computer-use` skill for Electron, IDE, or other desktop app UI.
    - The brief names the app and URL or window, the exact scenario, the pass predicate, and where to save screenshots or a recording. The worker reports `PASS`, `PASS+NOTES`, `FAIL`, or `BLOCKED` with that evidence and changes no code. `BLOCKED` means it could not run the check.
