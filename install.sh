@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Links fly skills into the Codex and Claude Code skill folders, its agents
-# into Claude Code, and fly-models.md to ~/.agents/fly-models.md. Existing
-# entries that do not point at this repo are left alone and reported. Run with
-# --uninstall to remove only this repo's links.
+# Links every skill in this repo into the Codex and Claude Code skill folders.
+# Existing entries that do not point at this repo are left alone and reported.
+# Run with --uninstall to remove only this repo's links.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 skill_targets=("$HOME/.agents/skills" "$HOME/.claude/skills")
-agent_target="$HOME/.claude/agents"
+# Earlier versions of this repo also linked agents and a model file here.
+prune_targets=("${skill_targets[@]}" "$HOME/.claude/agents" "$HOME/.agents")
 mode="${1:-install}"
 
 if [[ $# -gt 1 ]]; then
@@ -38,7 +38,7 @@ link() {
   if points_into_repo "$destination"; then
     ln -sfn "$source" "$destination"
   elif [[ -e "$destination" || -L "$destination" ]]; then
-    echo "skip  $destination (exists, not managed by fly)"
+    echo "skip  $destination (exists, not managed by this repo)"
   else
     ln -s "$source" "$destination"
     echo "link  $destination"
@@ -63,9 +63,12 @@ prune_stale() {
   done
 }
 
+for target in "${prune_targets[@]}"; do
+  prune_stale "$target"
+done
+
 for target in "${skill_targets[@]}"; do
   [[ "$mode" == "--uninstall" ]] || mkdir -p "$target"
-  prune_stale "$target"
   for skill in "$repo"/skills/*/; do
     name="$(basename "$skill")"
     if [[ "$mode" == "--uninstall" ]]; then
@@ -76,24 +79,6 @@ for target in "${skill_targets[@]}"; do
   done
 done
 
-models_link="$HOME/.agents/fly-models.md"
-if [[ "$mode" == "--uninstall" ]]; then
-  unlink_managed "$models_link"
-else
-  link "$repo/fly-models.md" "$models_link"
-fi
-
-[[ "$mode" == "--uninstall" ]] || mkdir -p "$agent_target"
-prune_stale "$agent_target"
-for agent in "$repo"/agents/*.md; do
-  name="$(basename "$agent")"
-  if [[ "$mode" == "--uninstall" ]]; then
-    unlink_managed "$agent_target/$name"
-  else
-    link "$agent" "$agent_target/$name"
-  fi
-done
-
 if [[ "$mode" != "--uninstall" ]]; then
-  echo "done. Start a new Claude Code or Codex thread, then run /setup-fly."
+  echo "done. Start a new Claude Code or Codex thread to load the skills."
 fi
