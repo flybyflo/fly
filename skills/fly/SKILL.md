@@ -1,9 +1,12 @@
 ---
-name: full-stop
-description: Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis.
+name: fly
+description: Trigger this if the user says 'fly' or '/fly' to run a task, not when 'fly' names a repo or product. If they say 'fly auto', use fly-auto instead.
 ---
 
-# Full Stop
+# Fly
+
+If the request starts with `auto`, as in `/fly auto <task>`, stop here and follow
+`../fly-auto/SKILL.md` instead. Nothing below applies.
 
 Complete the task end-to-end until the PR is ready for the user to merge. Never
 merge it.

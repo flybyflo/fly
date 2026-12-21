@@ -8,8 +8,8 @@ My agent skills for Claude Code and Codex. Based on Theo Browne's
 
 | Skill | Say | What it does |
 |---|---|---|
-| `full-send` | "full send" | Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. |
-| `full-stop` | "full stop" | Same as `full-send`, but stops when the PR is ready for you to merge. |
+| `fly` | "fly", `/fly <task>` | Takes a change to a PR that is ready for you to merge: proves it, files it, babysits it. Never merges. |
+| `fly-auto` | "fly auto", `/fly auto <task>` | Same as `fly`, but merges the PR too, with nobody watching. |
 | `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
@@ -18,10 +18,11 @@ My agent skills for Claude Code and Codex. Based on Theo Browne's
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 | `cf-cli` | (automatic) | Uses Cloudflare's `cf` CLI for Cloudflare resources and Workers projects with `cloudflare.config.ts`. |
 
+`fly` and `fly-auto` are tstack's `full-stop` and `full-send`, renamed.
+
 Some skills call others. Install the ones they need too:
 
-- `full-send` uses `file-pr` and `babysit-pr`.
-- `full-stop` uses `full-send`.
+- `fly` and `fly-auto` use `babysit-pr`. `fly` hands `/fly auto` to `fly-auto`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
 ## Install

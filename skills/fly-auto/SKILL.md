@@ -1,12 +1,12 @@
 ---
-name: full-send
-description: Trigger this if the user says 'full send'.
+name: fly-auto
+description: Trigger this if the user says 'fly auto' or '/fly auto'.
 ---
 
-# Full Send
+# Fly Auto
 
 Complete the task end-to-end unattended, from current state to a merged PR.
-Only assume this autonomy when the user explicitly says "full send".
+Only assume this autonomy when the user explicitly says "fly auto".
 
 ## Permissions granted
 
