@@ -18,11 +18,14 @@ My agent skills for Claude Code and Codex. Based on Theo Browne's
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 | `cf-cli` | (automatic) | Uses Cloudflare's `cf` CLI for Cloudflare resources and Workers projects with `cloudflare.config.ts`. |
 
-`fly` and `fly-auto` are tstack's `full-stop` and `full-send`, renamed.
+`fly` and `fly-auto` are tstack's `full-stop` and `full-send`, renamed. Both also carry my
+test rules and a decision log for longer runs, adapted from Lauren Tan's
+[pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 Some skills call others. Install the ones they need too:
 
-- `fly` and `fly-auto` use `babysit-pr`. `fly` hands `/fly auto` to `fly-auto`.
+- `fly` and `fly-auto` use `babysit-pr`. `fly` hands `/fly auto` to `fly-auto`, and `fly-auto` uses
+  the log script in `fly`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
 ## Install
@@ -44,4 +47,4 @@ links that an earlier version of this repo left behind.
 
 ## License
 
-[MIT](LICENSE), copyright Theo Browne.
+[MIT](LICENSE), copyright Theo Browne and Lauren Tan.
