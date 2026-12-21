@@ -1,7 +1,7 @@
 # fly
 
-My agent skills for Claude Code and Codex. The starting point is Theo Browne's
-[tstack](https://github.com/t3dotgg/tstack). `skills/` is an exact copy of tstack at commit
+My agent skills for Claude Code and Codex. Based on Theo Browne's
+[tstack](https://github.com/t3dotgg/tstack) at commit
 [`b4260d8`](https://github.com/t3dotgg/tstack/commit/b4260d887cf22bd26617cdf86847138577d46414).
 
 ## Skills
