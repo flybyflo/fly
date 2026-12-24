@@ -13,6 +13,9 @@ My agent skills for Claude Code and Codex. Based on Theo Browne's
 | `council` | "council" | Gets review from three models from different providers, and loops until they agree. |
 | `file-pr` | "file a PR" | Files a short PR that leads with the problem, not an inventory of changes. |
 | `babysit-pr` | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
+| `slop-audit` | "slop audit" | Reads every source and test file for the junk LLMs leave, has a second agent defend each finding, and reports what can go. Changes no code. |
+| `dev-perf-audit` | "dev perf audit" | Finds where your agents ran short on CPU, RAM, or compute in past sessions, and opens a ranked PR for each measured win. |
+| `tenx-perf` | "tenx perf" | Tells another Opus thread that a friend found a 10x win, checks in every 1-2 hours, and keeps it hunting. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
 | `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
@@ -27,6 +30,7 @@ Some skills call others. Install the ones they need too:
 - `fly` and `fly-auto` use `babysit-pr`. `fly` hands `/fly auto` to `fly-auto`, and `fly-auto` uses
   the log script in `fly`.
 - `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
+- `dev-perf-audit` uses `file-pr`.
 
 ## Install
 
@@ -42,6 +46,9 @@ links that an earlier version of this repo left behind.
 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`).
 - `python3` for `babysit-pr`'s `pr-wait` script.
+- `slop-audit` needs web search and a harness that can run many subagents.
+- `dev-perf-audit` reads the local session logs of Claude Code and Codex, and needs `zstd` for Codex.
+- `tenx-perf` works best in T3 Code, which can start the thread and schedule the check-ins.
 - `council` needs subagents on other providers' models. T3 Code does this with
   `delegate_task`. Otherwise you need a harness that can run those models.
 
