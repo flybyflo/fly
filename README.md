@@ -17,13 +17,15 @@ My agent skills for Claude Code and Codex. Based on Theo Browne's
 | `dev-perf-audit` | "dev perf audit" | Finds where your agents ran short on CPU, RAM, or compute in past sessions, and opens a ranked PR for each measured win. |
 | `tenx-perf` | "tenx perf" | Tells another Opus thread that a friend found a 10x win, checks in every 1-2 hours, and keeps it hunting. |
 | `modernize` | "modernize" | Rebases an old PR and decides if it should still exist. |
-| `catch-up` | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
+| `catch-up` | "catch up", "ketchup" | In an active thread, recaps what changed and lists the calls waiting on you, without changing anything. In an old one, drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
+| `reframe` | "reframe" | Teaches you the expert words for what you are building, then rewrites your description with them. |
 | `leaving-pr-comments` | (automatic) | Formats comments that an agent posts on your behalf. |
 | `cf-cli` | (automatic) | Uses Cloudflare's `cf` CLI for Cloudflare resources and Workers projects with `cloudflare.config.ts`. |
 
 `fly` and `fly-auto` are tstack's `full-stop` and `full-send`, renamed. Both also carry my
 test rules and a decision log for longer runs, adapted from Lauren Tan's
-[pstack](https://github.com/cursor/plugins/tree/main/pstack).
+[pstack](https://github.com/cursor/plugins/tree/main/pstack). `reframe` and the recap in
+`catch-up` (her `ketchup`) come from there too.
 
 Some skills call others. Install the ones they need too:
 

@@ -22,8 +22,9 @@ SOFTWARE.
 
 ---
 
-skills/fly/scripts/log.sh, and the test and decision log rules in skills/fly and
-skills/fly-auto, are derived from pstack:
+skills/fly/scripts/log.sh, the test and decision log rules in skills/fly and
+skills/fly-auto, skills/reframe, and the recap in skills/catch-up are derived
+from pstack:
 
 MIT License
 
